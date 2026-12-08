@@ -5247,12 +5247,6 @@ lab var pos_ocup_sem "posição na ocupação na semana de referência"
 *				  7 - Empregador
 *				  8 - Não remunerado
 *                 9 - Trabalhador na produção para o próprio consumo
-*
-* Em 2022: P0990 = 3 (privado), 5 (publico nao estatutario) e 6 (estatais) vao para 1 se P1000 = 1 (com carteira)
-*          e para 3 se P1000 = 2 (sem carteira). P0990 = 1 (domestico): 4 com carteira, 5 sem carteira.
-*          A categoria 2 e o tipo de vinculo (militar e estatutario), nao o total do setor publico.
-*          P0990 = 7 vai para 7, 8 (conta propria) para 6 e 9 (nao remunerado) para 8.
-*          A categoria 9 vem de outro quesito (P0890) e so preenche quem ficou sem categoria acima.
 
 drop P0990 P1000
 
