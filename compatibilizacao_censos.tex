@@ -289,6 +289,7 @@ O Censo avalia a existência de diversos tipos de bens de consumo duráveis (e e
 \begin{itemize}
   \item \vr{fogao} = 0 - não tem
   \item 1 - tem
+  
   \item \vr{comb\_fogao} = 1 - gás
   \item 2 - lenha
   \item 3 - carvão
@@ -300,6 +301,7 @@ Além disso, para 1980 e 1991 é possível observar:
 \begin{itemize}
   \item \vr{fogao\_ou\_fog} = 0 - não tem
   \item 1 - tem (fogão ou fogareiro)
+  
   \item \vr{comb\_cozinha} = 1 - gás
   \item 2 - lenha
   \item 3 - carvão
@@ -349,9 +351,7 @@ Em 1970, 2000 e 2010 não é feita essa distinção, e somente a primeira variá
 
 \textbf{Máquina de lavar} -- Desde 1991, investiga-se a presença de máquina de lavar roupa no domicílio. E em 2000 e 2010, de computador.
 \begin{itemize}
-  \item \vr{lavaroupa} = 0 - não tem
-  \item 1 - tem
-  \item \vr{microcomp} = 0 - não tem
+  \item \vr{lavaroupa}, \vr{microcomp} = 0 - não tem
   \item 1 - tem
 \end{itemize}
 
@@ -668,6 +668,7 @@ Todos os Censos possuem uma variável indicando o curso superior concluído. Ao 
   \item 7 ciências sociais
   \item 8 militar
   \item 9 outros cursos
+  
   \item \vr{cursos\_c2} = 1 Educação
   \item 2 Artes, Humanidades e Letras
   \item 3 Ciências Sociais, Administração e Direito
@@ -725,7 +726,7 @@ Nos dados compatibilizados para os anos de 1991, 2000, 2010 e 2022 (mas não par
 \end{itemize}
 
 \subsection{Atividade econômica e renda}\label{sec:d10}
-Até 1991, o foco da investigação da atividade econômica dos indivíduos foi a atividade principal nos doze meses anteriores à pesquisa. Em 2000 e 2010, quesitos análogos aos dos anos anteriores foram aplicados à atividade econômica exercida na semana anterior. Assim, a maior parte das informações obtidas nesses anos não são diretamente comparáveis com as coletadas anteriormente.
+Até 1991, o foco da investigação da atividade econômica dos indivíduos foi a atividade principal nos doze meses anteriores à pesquisa. De 2000 a 2022, quesitos análogos aos dos anos anteriores foram aplicados à atividade econômica exercida na semana anterior. Assim, a maior parte das informações obtidas nesses anos não são diretamente comparáveis com as coletadas anteriormente.
 
 \medskip
 \textbf{Atividade econômica ao longo do último ano (Censos 1970 a 1991)}
@@ -738,25 +739,26 @@ Foram registradas a ocupação habitual do trabalhador e a atividade (finalidade
 \begin{itemize}
   \item \vr{grp\_ocup\_hab} = 1 administrativas
   \item 2 técnicas, científicas, artísticas e assemelhadas
-  \item 3 agropecuária e da prod. extrativa vegetal e animal
+  \item 3 agropecuária e da produção extrativa vegetal e animal
   \item 4 produção extrativa mineral
   \item 5 indústrias de transformação e construção civil
   \item 6 comércio e atividades auxiliares
   \item 7 transportes e comunicações
   \item 8 prestação de serviços
   \item 9 defesa nacional e segurança pública
-  \item 10 outras / mal definidas / não declaradas
-  \item \vr{set\_ativ\_hab} = 1 ativ. agropecuárias, de extração vegetal e pesca
+  \item 10 outras ocupações, ocupações mal definidas ou não declaradas
+  
+  \item \vr{set\_ativ\_hab} = 1 atividades agropecuárias, de extração vegetal e pesca
   \item 2 indústria de transformação
   \item 3 indústria da construção civil
-  \item 4 outras ativ. industriais (extração min. e serviços industriais de utilidade pública)
+  \item 4 outras atividades industriais (extração mineral e serviços industriais de utilidade pública)
   \item 5 comércio de mercadorias
   \item 6 transporte e comunicação
-  \item 7 serv. aux. da ativ. econ. (técnico-profissionais e auxiliares das atividades econômicas)
-  \item 8 prest. de serv. (aloj. e alimentação, reparação e conservação, pessoais, domiciliares e diversões)
+  \item 7 serviços auxiliares da atividade econômica (técnico-profissionais e auxiliares das atividades econômicas)
+  \item 8 prestação de serviços (alojamento e alimentação, reparação e conservação, pessoais, domiciliares e diversões)
   \item 9 social (comunitárias, médicas, odontológicas e ensino)
-  \item 10 adm. pública, defesa nacional e segurança pública
-  \item 11 outras ativ. (instituições de crédito, seguros e capitalização, com. e adm. de imóveis e valores mobiliários, org. internacionais e representações estrangeiras, ativ. não compreendidas nos demais ramos e ativ. mal definidas ou não declaradas)
+  \item 10 administração pública, defesa nacional e segurança pública
+  \item 11 outras atividades (instituições de crédito, seguros e capitalização, comércio e administração de imóveis e valores mobiliários, organizações internacionais e representações estrangeiras, atividades não compreendidas nos demais ramos e atividades mal definidas ou não declaradas)
 \end{itemize}
 
 De 1970 a 1991 também foi pesquisada a posição na ocupação, isto é, a relação do trabalhador com o estabelecimento (principal) em que realiza a atividade. Geralmente, os indivíduos puderam ser divididos em “empregados”, “trabalhadores autônomos ou por conta-própria” e “empregadores”. Além disso, receberam tratamento especial, compondo categorias à parte:
@@ -792,7 +794,7 @@ Em 1970, os “trabalhadores agrícolas volantes” não formaram uma categoria 
   \item 6 empregador
 \end{itemize}
 
-A contribuição para previdência é registrada para todas as posições na ocupação. Essa informação está contida na variável ‘\vr{previd}’.
+A contribuição para previdência é registrada para todas as posições na ocupação. Essa informação está contida na variável ‘\vr{previd\_A}’.
 \begin{itemize}
   \item \vr{previd\_A} = 0 - não
   \item 1 - sim, contribui p/ previdência
@@ -813,6 +815,7 @@ Em 1970, são pesquisadas as horas de trabalho, mas apenas para a ocupação hab
   \item 2 - de 15 a 39 horas
   \item 3 - de 40 a 49 horas
   \item 4 - 50 horas ou mais
+  
   \item \vr{hrs\_oc\_habC} = 1 - menos de 15 horas
   \item 2 - de 15 a 39 horas
   \item 3 - 40 horas ou mais
@@ -872,7 +875,7 @@ Apenas para 1970 e 1980, há um quesito acerca da atividade econômica exercida 
 Apesar da existência desta última variável, que, a princípio, poderia ser utilizada para compatibilizar a informação com 2000 e 2010 (que também investigam o trabalho na última semana antes da pesquisa), respondem a este quesito apenas aqueles que trabalharam ou procuraram trabalho nos últimos 12 meses. Nos anos mais recentes, essa informação é irrelevante para a caracterização da ocupação investigada. Assim, é possível que pessoas inativas no período de 12 meses estejam trabalhando na semana de referência, o que torna a comparação inviável. Nesse sentido, optou-se por não compatibilizar essas informações.
 
 \medskip
-\textbf{Atividade econômica na semana de referência (2000 e 2010)}
+\textbf{Atividade econômica na semana de referência (Censos 2000 a 2022)}
 
 A investigação da atividade econômica dos indivíduos foi modificada drasticamente no Censo 2000, quando se considerou o exercício de trabalho ou a atividade na semana de referência. Isto implicou avaliar a situação de curto prazo dos indivíduos, no lugar das condições prevalentes no horizonte de um ano, como vinha sendo feito. Assim, não se pode comparar diretamente, em geral, as informações obtidas em 2000 e 2010 com as discutidas acima para os censos anteriores.
 
