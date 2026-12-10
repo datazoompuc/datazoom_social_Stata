@@ -847,7 +847,7 @@ Para os anos de 1980 e 1991, os indivíduos que não faziam parte da PEA foram c
 
 Em 1970, há importantes distinções na forma de obtenção desses dados. Em primeiro lugar, não há clara distinção entre quem trabalhou e quem procura trabalho, embora os indivíduos que não tinham nem procuravam trabalho tenham sido classificados nas mesmas categorias que os indivíduos fora da PEA em 80 e 91. Uma classificação apenas para 1970 foi mantida para não haver perda de informação para este quesito:
 \begin{itemize}
-  \item \vr{cond\_ativB} = 1 trabalhou/procurando trabalho (mas já trabalhou)
+  \item \vr{cond\_ativB} = 1 trabalhou nos últimos 12 meses ou procurando trabalho (mas já trabalhou)
   \item 2 procurando trabalho - nunca trabalhou
   \item 3 aposentado ou pensionista
   \item 4 vive de renda
@@ -855,16 +855,16 @@ Em 1970, há importantes distinções na forma de obtenção desses dados. Em pr
   \item 6 estudante
   \item 7 doente ou inválido
   \item 8 afazeres domésticos
-  \item 0 sem ocupação
+  \item 9 sem ocupação
 \end{itemize}
 
-Em segundo lugar, a classificação de indivíduos na categoria “procurando trabalho” dependeu apenas de declaração do indivíduo sobre o que fazia nos últimos doze meses, sem referência ao momento quando foi tomada a última providência para tanto. Além disso, a classificação das pessoas nas categorias “não-PEA” dependeu da atividade que elas consideravam principal, em vez da hierarquia adotada a partir de 1980. Para haver uma variável compatível entre 1970 e 1991, foi criada a variável ‘\vr{pea}’, indicando a população economicamente ativa. Nesta variável, em 1970, considera-se valor igual a ‘1’ para quem ‘\vr{cond\_ativB}’ é igual a ‘1’ ou ‘2’; e para 1980 e 1991, considera-se valor igual a ‘1’ para quem ‘\vr{cond\_ativ}’ é igual ou menor que ‘3’.
+Em segundo lugar, a classificação de indivíduos na categoria “procurando trabalho” dependeu apenas de declaração do indivíduo sobre o que fazia nos últimos doze meses, sem referência ao momento quando foi tomada a última providência para tanto. Além disso, a classificação das pessoas nas categorias “não-PEA” dependeu da atividade que elas consideravam principal, em vez da hierarquia adotada a partir de 1980. Para haver uma variável compatível entre 1970 e 1991, foi criada a variável ‘\vr{pea}’, indicando a população economicamente ativa. Nesta variável, em 1970, considera-se valor igual a ‘1’ para quem ‘\vr{cond\_ativB}’ é igual a ‘1’ ou ‘2’; e para 1980 e 1991, considera-se valor igual a ‘1’ para quem ‘\vr{cond\_ativ}’ é igual ou menor que ‘2’.
 \begin{itemize}
   \item \vr{pea} = 1 economicamente ativo
   \item 0 inativo
 \end{itemize}
 
-Apenas para 1970 e 1980, há um quesito acerca da atividade econômica exercida na última semana, o mesmo período de referência para toda a seção de trabalho e rendimento dos Censos 2000 e 2010. Para 1970 e 1980, tem-se a variável ‘\vr{trab\_semana}’:
+Apenas para 1970 e 1980, há um quesito acerca da atividade econômica exercida na última semana, o mesmo período de referência para toda a seção de trabalho e rendimento dos Censos 2000 a 2022. Para 1970 e 1980, tem-se a variável ‘\vr{trab\_semana}’:
 \begin{itemize}
   \item \vr{trab\_semana} = 1 só trabalho habitual
   \item 2 trabalho habitual e outros
@@ -872,25 +872,27 @@ Apenas para 1970 e 1980, há um quesito acerca da atividade econômica exercida 
   \item 4 outros
 \end{itemize}
 
-Apesar da existência desta última variável, que, a princípio, poderia ser utilizada para compatibilizar a informação com 2000 e 2010 (que também investigam o trabalho na última semana antes da pesquisa), respondem a este quesito apenas aqueles que trabalharam ou procuraram trabalho nos últimos 12 meses. Nos anos mais recentes, essa informação é irrelevante para a caracterização da ocupação investigada. Assim, é possível que pessoas inativas no período de 12 meses estejam trabalhando na semana de referência, o que torna a comparação inviável. Nesse sentido, optou-se por não compatibilizar essas informações.
+Apesar da existência desta última variável, que, a princípio, poderia ser utilizada para compatibilizar a informação com 2000 a 2022 (que também investigam o trabalho na última semana antes da pesquisa), respondem a este quesito apenas aqueles que trabalharam ou procuraram trabalho nos últimos 12 meses. Nos anos mais recentes, essa informação é irrelevante para a caracterização da ocupação investigada. Assim, é possível que pessoas inativas no período de 12 meses estejam trabalhando na semana de referência, o que torna a comparação inviável. Nesse sentido, optou-se por não compatibilizar essas informações.
 
 \medskip
 \textbf{Atividade econômica na semana de referência (Censos 2000 a 2022)}
 
-A investigação da atividade econômica dos indivíduos foi modificada drasticamente no Censo 2000, quando se considerou o exercício de trabalho ou a atividade na semana de referência. Isto implicou avaliar a situação de curto prazo dos indivíduos, no lugar das condições prevalentes no horizonte de um ano, como vinha sendo feito. Assim, não se pode comparar diretamente, em geral, as informações obtidas em 2000 e 2010 com as discutidas acima para os censos anteriores.
+A investigação da atividade econômica dos indivíduos foi modificada drasticamente no Censo 2000, quando se considerou o exercício de trabalho ou a atividade na semana de referência. Isto implicou avaliar a situação de curto prazo dos indivíduos, no lugar das condições prevalentes no horizonte de um ano, como vinha sendo feito. Assim, não se pode comparar diretamente, em geral, as informações obtidas entre 2000 e 2022 com as discutidas acima para os censos anteriores. A única variável que foi compatibilizada para os anos 1970, 1980, 1991 e 2022 foi a indicação de população economicamente ativa, ‘\vr{pea}’, mas com a ressalva do período de referência em 2022 ser da semana, no caso de indivíduos ocupados, e no mês, no caso de indivíduos buscando trabalho. No caso de 2022, essa informação é disponibilizada diretamente pelo IBGE para pessoas com 14 anos ou mais.
 
-Todas as variáveis abaixo se referem somente aos Censos 2000 e 2010. Para esses anos, é possível identificar se o indivíduo exerceu atividade remunerada na semana de referência e se estava afastado de algum trabalho por motivo de saúde, férias, licença etc. Esses casos estão registrados nas variáveis abaixo:
+Todas as variáveis abaixo se referem somente aos Censos 2000 a 2022. Para esses anos, é possível identificar se o indivíduo exerceu atividade remunerada na semana de referência e se estava afastado de algum trabalho por motivo de saúde, férias, licença etc. Note, contudo, que em 2000 e 2010, a pergunta sobre afastamento foi realizada logo após a pergunta se exerceu atividade remunerada, ao passo que em 2022 essa pergunta foi feita após questões de trabalho ocasional ou em ajuda a morador do domicílio ou parente. Portanto, é possível que o conjunto de indivíduos que tenha respondido ao questionamento seja diferente e a compatibilização precisa ser lida com cautela. Esses casos estão registrados nas variáveis abaixo:
 \begin{itemize}
   \item \vr{trab\_rem\_sem} = 0 - não
   \item 1 - sim, trabalhou em atividade remunerada
+  
   \item \vr{afast\_trab\_sem} = 0 - não
   \item 1 - sim, estava afastado de trabalho remunerado
 \end{itemize}
 
-Dentre aqueles que não trabalharam nem estavam afastados, investigou-se a possibilidade do indivíduo ter ajudado algum morador do domicílio em sua atividade ou ter exercido atividade de cultivo, extração vegetal, criação de animais, etc., destinada à alimentação de moradores. Porém, há diferenças na obtenção dessas informações. Em 2000, há explícita referência ao trabalho não-remunerado como aprendiz ou estagiário em ajuda a algum morador. Além disso, não é especificado se a atividade do morador ajudado é remunerada ou não. Em 2010, há apenas uma referência genérica de ajuda em atividade remunerada de outro morador. Apesar disso, essas divergências não devem impactar de forma substancial o conceito de trabalho não-remunerado, registado em duas variáveis:
+Nos anos de 2000 e 2010, dentre aqueles que não trabalharam nem estavam afastados, investigou-se a possibilidade do indivíduo ter ajudado algum morador do domicílio em sua atividade ou ter exercido atividade de cultivo, extração vegetal, criação de animais, etc., destinada à alimentação de moradores. Porém, há diferenças na obtenção dessas informações. Em 2000, há explícita referência ao trabalho não-remunerado como aprendiz ou estagiário em ajuda a algum morador. Além disso, não é especificado se a atividade do morador ajudado é remunerada ou não. Em 2010, há apenas uma referência genérica de ajuda em atividade remunerada de outro morador. Em 2022, a pergunta de ajuda a algum morador foi realizada antes da pergunta sobre afastamento, enquanto a pergunta sobre trabalho para o consumo dos moradores também foi feita depois. Apesar dessas divergências, compatibilizamos as variáveis entendendo que não devem impactar de forma substancial o conceito de trabalho não-remunerado, mas recomendamos atenção ao interpretar os resultados. Essas informações foram registradas em duas variáveis:
 \begin{itemize}
   \item \vr{nao\_remun} = 0 - não
   \item 1 - sim, ajudou sem remuneração
+  
   \item \vr{trab\_proprio\_cons} = 0 - não
   \item 1 - sim, exerceu atividades de cultivo para alimentação dos moradores
 \end{itemize}
@@ -901,34 +903,34 @@ Há também informação sobre o número de trabalhos que a pessoa tinha na sema
   \item 1 - sim, tinha mais de um trabalho
 \end{itemize}
 
-Os códigos da ocupação principal são registrados nas variáveis ‘\vr{ocup2000}’ e ‘\vr{ocup2010}’. Em 2010, existem as duas variáveis. Isso ocorre por conta de uma nova classificação utilizada pelo IBGE em 2010. Para haver comparabilidade, o IBGE manteve as duas classificações. Para 2000, as ocupações também são classificadas de acordo com os códigos de 1991. Isso foi mantido a variável ‘\vr{ocup1991}’ para o caso de uma eventual tentativa de compatibilização, lembrando que o horizonte temporal em 2000 difere daquele observado em 1991.
+Os códigos da ocupação principal são registrados nas variáveis ‘\vr{ocup2000}’ e ‘\vr{ocup2010}’. Em 2022 a variável ‘\vr{ocup2010}’ está disponível. Em 2010, existem as duas variáveis. Isso ocorre por conta de uma nova classificação utilizada pelo IBGE em 2010. Para haver comparabilidade, o IBGE manteve as duas classificações. Para 2000, as ocupações são classificadas pela variável ‘\vr{ocup2000}’ e também de acordo com os códigos de 1991. Isso foi mantido a variável ‘\vr{ocup1991}’ para o caso de uma eventual tentativa de compatibilização, lembrando que o horizonte temporal em 2000 difere daquele observado em 1991. De maneira análoga, foram disponibilizadas as respectivas compatibilizações para os códigos de setor de atividade econômica do trabalho da pessoa nas variáveis ‘\vr{ativ1991}’, ‘\vr{ativ2000}’ e ‘\vr{ativ2010}’.
 
-A posição na ocupação no trabalho principal da semana foi investigada de forma diferente nos anos 2000 e 2010. Além da questão do trabalho não-remunerado mencionada anteriormente, os Censos diferem no quesito empregado doméstico. Enquanto em 2000 o indivíduo tem a opção de escolher essa categoria, com ou sem carteira de trabalho, em 2010 não há referência alguma no questionário aplicado, sendo os trabalhadores domésticos inseridos na posição ‘empregado’ com ou sem carteira. Foi possível construir a variável abaixo utilizando variáveis derivadas, que não constam no questionário de 2010 (V6930 e V6940):
+A posição na ocupação no trabalho principal da semana foi investigada de forma diferente nos anos 2000, 2010 e 2022. Há diferenças quanto ao trabalho não-remunerado, na classificação de empregados com ou sem carteira nos setores público ou privado, e no quesito empregado doméstico. Enquanto em 2000 o indivíduo tem a opção de escolher trabalho doméstico com ou sem carteira de trabalho, em 2010 não há referência alguma no questionário aplicado, sendo os trabalhadores domésticos inseridos na posição ‘empregado’ com ou sem carteira, e em 2022 eles entram como trabalhadores domésticos, mas sem distinção da presença de carteira assinada. Foi possível construir a variável abaixo combinando a variável de posição na ocupação com outras variáveis nos anos de 2010 e 2022:
 \begin{itemize}
   \item \vr{pos\_ocup\_sem} = 1 - Empregado com carteira
   \item 2 - Militar e Funcionário Públicos
   \item 3 - Empregado sem carteira
   \item 4 - Trabalhador doméstico com carteira
   \item 5 - Trabalhador doméstico sem carteira
-  \item 6 - Conta - própria
+  \item 6 - Conta-própria
   \item 7 - Empregador
   \item 8 - Não remunerado
   \item 9 - Trabalhador na produção para o próprio consumo
 \end{itemize}
 
-Para os empregadores, pode-se obter o número de empregados no empreendimento, após recodificação das alternativas em 2000 para adequar-se a 2010:
+Para os empregadores, pode-se obter o número de empregados no empreendimento entre 2000 e 2010, após recodificação das alternativas em 2000 para adequar-se a 2010:
 \begin{itemize}
   \item \vr{qtos\_empregados} = 1 - Um a cinco empregados
   \item 2 - Seis ou mais
 \end{itemize}
 
-A contribuição para previdência é registrada para os empregados sem carteira de trabalho assinada (exclusive servidores públicos e militares), para trabalhadores por conta-própria e para empregadores. Porém, em 2000, pergunta-se apenas sobre o trabalho principal, enquanto em 2010, há opção de responder se contribui em outros trabalhos. Essa última informação foi ignorada para construir a variável ‘\vr{previd\_B}’.
+Em 2022, a contribuição para previdência é investigada para trabalhadores domésticos, empregados do setor privado, do setor público não esttutário e de empresas estatais. Entre 2000 e 2010, essa variável é registrada para os empregados sem carteira de trabalho assinada (exclusive servidores públicos e militares). Em todos os três Censos investiga-se a informação para trabalhadores por conta-própria e para empregadores. Porém, em 2000 e 2022, pergunta-se apenas sobre o trabalho principal, enquanto em 2010, há opção de responder se contribui em outros trabalhos. Essa última informação foi ignorada para construir a variável ‘\vr{previd\_B}’.
 \begin{itemize}
   \item \vr{previd\_B} = 0 - não
-  \item 1 - sim, contribui p/ previdência no trab. principal
+  \item 1 - sim, contribui para a previdência no trabalho principal
 \end{itemize}
 
-O número de horas trabalhadas no trabalho principal da semana é registrado em ‘\vr{horas\_trabprin}’. Em 2000, a informação a respeito do número de horas trabalhadas nos demais trabalhos foi coletada e mantida na variável ‘\vr{horas\_outros\_sem}’, para alguma eventualidade, apesar dos problemas de compatibilização com 1980 e 1991.
+O número de horas trabalhadas no trabalho principal da semana é registrado em ‘\vr{horas\_trabprin}’ para os anos 2000 e 2010. Em 2000, a informação a respeito do número de horas trabalhadas nos demais trabalhos foi coletada e mantida na variável ‘\vr{horas\_outros\_sem}’, para alguma eventualidade, apesar dos problemas de compatibilização com 1980 e 1991.
 
 Para aqueles que não trabalharam, de forma remunerada ou não, pergunta-se se tomou alguma providência para conseguir trabalho no mês de referência. Isso é registrado em:
 \begin{itemize}
@@ -936,20 +938,20 @@ Para aqueles que não trabalharam, de forma remunerada ou não, pergunta-se se t
   \item 1 - sim, tomou providência para conseguir trabalho
 \end{itemize}
 
-O rendimento foi investigado para o trabalho principal ‘\vr{rend\_ocup\_prin}’ e os demais trabalhos ‘\vr{rend\_outras\_ocup}’, sendo computada a remuneração bruta ou a retirada do empreendimento (rendimento bruto menos gastos realizados), e excluindo benefícios, como auxílio moradia e transporte. Caso o rendimento seja em produtos ou mercadorias, consta o valor real ou estimado; se sazonal, consta a média mensal para o mês de referência.\footnote{Essas orientações estão contidas na documentação do Censo 2000, mas não aparecem explicitamente nas descrições das variáveis em 2010; por outro lado, não há indicações de que tenham sido alteradas substancialmente.} Além das variáveis ‘contínuas’, tanto em 2000 quanto em 2010 há variáveis indicando o rendimento em salários mínimos: ‘\vr{rend\_prin\_sm}’ e ‘\vr{rend\_outras\_sm}’.
+Em 2000 e 2010, rendimento foi investigado para o trabalho principal ‘\vr{rend\_ocup\_prin}’ e os demais trabalhos ‘\vr{rend\_outras\_ocup}’, sendo computada a remuneração bruta ou a retirada do empreendimento (rendimento bruto menos gastos realizados), e excluindo benefícios, como auxílio moradia e transporte. Caso o rendimento seja em produtos ou mercadorias, consta o valor real ou estimado; se sazonal, consta a média mensal para o mês de referência.\footnote{Essas orientações estão contidas na documentação do Censo 2000, mas não aparecem explicitamente nas descrições das variáveis em 2010; por outro lado, não há indicações de que tenham sido alteradas substancialmente.} Além das variáveis ‘contínuas’, tanto em 2000 quanto em 2010 há variáveis indicando o rendimento em salários mínimos: ‘\vr{rend\_prin\_sm}’ e ‘\vr{rend\_outras\_sm}’. No Censo de 2022, a pergunta sobre rendimento do trabalho foi feita para todos os trabalhos da pessoa. Com isso, criou-se a variável ‘\vr{rend\_todos\_trab}’ contendo a informação de remuneração do Censo 2022 e a soma entre ‘\vr{rend\_ocup\_prin}’ e ‘\vr{rend\_outras\_ocup}’ dos Censos 2000 e 2010. Para 2022, somente nos casos em que a pessoa tivesse apenas um trabalho é possível usar a variável compatibilizada ‘\vr{rend\_ocup\_prin}’.
 
-Os rendimentos não oriundos do trabalho são registrados em ‘\vr{rend\_outras\_fontes}’. Da mesma forma que os Censos anteriores, os componentes desta variável não são uniformes entre 2000 e 2010, por isso a opção por incluir todos em uma mesma variável. Por exemplo, em 2000, há uma variável computando valores recebidos de pensão alimentícia, mesada e doação, ao passo que em 2010, todas essas fontes entram na variável de outros programas sociais ou transferências.
+Os rendimentos não oriundos do trabalho são registrados em ‘\vr{rend\_outras\_fontes}’. Da mesma forma que os Censos anteriores, os componentes desta variável não são uniformes entre 2000, 2010 e 2022, por isso a opção por incluir todos em uma mesma variável. Por exemplo, em 2000, há uma variável computando valores recebidos de pensão alimentícia, mesada e doação, ao passo que em 2010 e 2022, todas essas fontes entram na variável de outros programas sociais ou transferências.
 
-Ainda sobre rendimentos, tem-se a renda total ‘\vr{rend\_total}’ e a renda total em salários mínimos ‘\vr{rend\_total\_sm}’, que nada mais são do que a soma da renda do trabalho com a de outras fontes.
+Ainda sobre rendimentos, tem-se a renda total ‘\vr{rend\_total}’, que nada mais é do que a soma da renda do trabalho com a de outras fontes. Para 2000 e 2010, tem-se também a renda total em salários mínimos ‘\vr{rend\_total\_sm}’.
 
-Por fim, para todos os anos, é possível obter a renda familiar, que inclui a renda de todos os membros da família, com exceção dos empregados domésticos, parentes do empregado doméstico e pensionistas. Para 1991, essa variável já existe no arquivo original. Para os demais censos, é necessário construí-la. A variável compatibilizada, que sofre de todos os problemas discutidos anteriormente, é registrada em ‘\vr{rend\_fam}’.
+Para os anos 1970 a 2010, é possível obter a renda familiar, que inclui a renda de todos os membros da família, com exceção dos empregados domésticos, parentes do empregado doméstico e pensionistas. Para 1991, essa variável já existe no arquivo original. Para os demais censos, é necessário construí-la. A variável compatibilizada, que sofre de todos os problemas discutidos anteriormente, é registrada em ‘\vr{rend\_fam}’. Por fim, para os anos de 1980 a 2022, a variável ‘\vr{renda\_dom}’ contém o rendimento total do domicílio.
 
-Todos os rendimentos são deflacionados para julho/2010, mas as variáveis com os rendimentos nominais são mantidas na base de dados. As variáveis com os rendimentos deflacionados possuem o mesmo nome que as variáveis nominais, acrescidas do sufixo ‘\vr{def}’.
+Todos os rendimentos são convertidos para reais\footnote{Para os Censos de 1970 a 1991, antes do Plano Real, quando o país usava outras moedas como unidade de valor.} e deflacionados para julho de 2022, mas as variáveis com os rendimentos nominais são mantidas na base de dados. As variáveis com os rendimentos deflacionados possuem o mesmo nome que as variáveis nominais, acrescidas do sufixo ‘\vr{def}’.
 
 \medskip
 \textbf{Município em que trabalha}
 
-Exceto em 1991, investiga-se o município onde o indivíduo trabalha, mas apenas em 2010 essa pergunta refere-se explicitamente a trabalho; nos demais censos, a pergunta refere-se a trabalho ou estudo, ou seja, não é possível identificar se a resposta do indivíduo refere-se ao local de trabalho ou de estudo se o mesmo estuda e trabalha. Optou-se pela suposição de que o indivíduo respondeu o local de trabalho nesse caso de dupla jornada. Foi construída uma variável dummy para este quesito, válida somente para quem trabalha (independentemente da frequência escolar):
+Exceto em 1991, investiga-se o município onde o indivíduo trabalha, mas apenas em 2010 e 2022 essa pergunta refere-se explicitamente a trabalho; nos demais censos, a pergunta refere-se a trabalho ou estudo, ou seja, não é possível identificar se a resposta do indivíduo refere-se ao local de trabalho ou de estudo se o mesmo estuda e trabalha. Optou-se pela suposição de que o indivíduo respondeu o local de trabalho nesse caso de dupla jornada. Foi construída uma variável dummy para este quesito, válida somente para quem trabalha (independentemente da frequência escolar):
 \begin{itemize}
   \item \vr{mun\_trab} = 0 - não, trabalha em município diferente do qual reside
   \item 1 - sim, trabalha no mesmo município em que reside
@@ -958,26 +960,20 @@ Exceto em 1991, investiga-se o município onde o indivíduo trabalha, mas apenas
 \medskip
 \textbf{Nota sobre Rendimentos}
 
-Em todos os Censos desde 1970 foi feita alguma medida de rendimento mensal. Essa medida exclui recursos obtidos esporadicamente (doações não regulares, heranças, prêmios de loterias). Entre 1970 e 1991, para fins de cálculo, os componentes da renda podiam receber dois tratamentos diferentes, conforme considerados “fixos” ou “variáveis”. Os primeiros foram computados de acordo o valor referente ao mês da coleta do Censo; os outros, pela média dos doze meses anteriores. Em 2000 e 2010, por outro lado, todos os rendimentos foram medidos conforme seu valor no mês de referência. O total dos rendimentos do indivíduo, disponível em qualquer ano, é registrado na variável ‘\vr{rend\_total}’.
-
-Enquanto em 1970 foi obtida apenas a renda total de cada indivíduo, nos anos seguintes esta foi desagregada de acordo com a origem dos rendimentos. Assim, além do rendimento do trabalho -- discutido acima nesta seção --, são discriminados:
-\begin{itemize}
-  \item desde 1980, o rendimento de “aposentadoria e pensão”. Este conceito, no entanto, variou ao longo do tempo. Em 1991, consideraram-se estritamente valores pagos a título de aposentadoria e pensão (mas não o abono permanência) por instituto de previdência oficial; em 2000 incluiu-se a previdência privada fechada; e em 1980 foram considerados diversos outros tipos de recebimento, como o abono permanência e o 14º salário (abono salarial) recebido do PIS/PASEP.
-  \item em 1980 e 2000: “aluguel e arrendamento” e “doação, mesada e pensão alimentícia” (transferências recebidas de não moradores).
-\end{itemize}
+Em todos os Censos desde 1970 foi feita alguma medida de rendimento mensal. Essa medida exclui recursos obtidos esporadicamente (doações não regulares, heranças, prêmios de loterias). Entre 1970 e 1991, para fins de cálculo, os componentes da renda podiam receber dois tratamentos diferentes, conforme considerados “fixos” ou “variáveis”. Os primeiros foram computados de acordo o valor referente ao mês da coleta do Censo; os outros, pela média dos doze meses anteriores. Em 2000 e 2010, por outro lado, todos os rendimentos foram medidos conforme seu valor no mês de referência. Em 2022, o rendimento era o habitualmente recebido no trabalho em que estava empregado na semana de referência.
 
 \subsection{Fecundidade}\label{sec:d11}
-Para mulheres de 15 anos de idade ou mais e, a partir de 1991, para aquelas de 10 anos ou mais, foram registrados os números de filhos tidos, filhos nascidos vivos, filhos nascidos mortos e filhos ainda vivos. Nos arquivos compatibilizados, estas quantidades compõem, respectivamente, as variáveis ‘\vr{filhos\_tot}’, ‘\vr{filhos\_nasc\_vivos}’, ‘\vr{filhos\_nasc\_mortos}’ e ‘\vr{filhos\_vivos}’.
+Para mulheres de 15 anos de idade ou mais (entre 1991 e 2010, para aquelas de 10 anos ou mais; em 2022, para 12 anos ou mais) foram registrados os números de filhos tidos, filhos nascidos vivos, filhos nascidos mortos e filhos ainda vivos. Nos arquivos compatibilizados, estas quantidades compõem, respectivamente, as variáveis ‘\vr{filhos\_tot}’, ‘\vr{filhos\_nasc\_vivos}’, ‘\vr{filhos\_nasc\_mortos}’ e ‘\vr{filhos\_vivos}’. As variáveis ‘\vr{filhos\_tot}’ e ‘\vr{filhos\_nasc\_mortos}’ não estão disponíveis para 2022.
 
-De 1980 em diante, esses valores foram computados separadamente de acordo com o sexo dos filhos. A partir dessa informação foram construídas variáveis a seguir, onde o sufixo ‘\vr{hom}’ refere-se a homens e ‘\vr{mul}’ refere-se a mulheres:
+De 1980 em diante, esses valores foram computados separadamente de acordo com o sexo dos filhos. A partir das informações coletadas, foram construídas variáveis a seguir, onde o sufixo ‘\vr{hom}’ refere-se a homens e ‘\vr{mul}’ refere-se a mulheres:
 \begin{itemize}
-  \item \vr{filhos\_hom}, \vr{filhos\_mul} = número de filhos tidos
-  \item \vr{f\_nasc\_vivos\_hom}, \vr{f\_nasc\_vivos\_mul} = filhos nascidos vivos
-  \item \vr{f\_nasc\_mortos\_hom}, \vr{f\_nasc\_mortos\_mul} = filhos nascidos mortos
-  \item \vr{filhos\_vivos\_hom}, \vr{filhos\_vivos\_mul} = filhos ainda vivos
+  \item \vr{filhos\_hom}, \vr{filhos\_mul} = número de filhos tidos, disponíveis para os Censos 1980, 1991 e 2000
+  \item \vr{f\_nasc\_v\_hom}, \vr{f\_nasc\_v\_mul} = filhos nascidos vivos, disponíveis para os Censos 1980 a 2022
+  \item \vr{f\_nasc\_m\_hom}, \vr{f\_nasc\_m\_mul} = filhos nascidos mortos, disponíveis para os Censos 1980 a 2010
+  \item \vr{f\_vivos\_hom}, \vr{f\_vivos\_mul} = filhos ainda vivos, disponíveis para os Censos 1980 a 2022
 \end{itemize}
 
-Desde 1980, adicionalmente, foi possível obter a idade do último filho nascido vivo, e a partir de 1991 o sexo do mesmo. Esses dados são registrados nas variáveis ‘\vr{idade\_ult\_nas\_v}’, valor em anos completos, e ‘\vr{sexo\_ult\_nasc\_v}’, descrita a seguir.
+Desde 1980, adicionalmente, foi possível obter a idade do último filho nascido vivo, e de 1991 a 2010 o sexo do mesmo. Esses dados são registrados nas variáveis ‘\vr{idade\_ult\_nasc\_v}’, valor em anos completos, e ‘\vr{sexo\_ult\_nasc\_v}’, descrita a seguir.
 \begin{itemize}
   \item \vr{sexo\_ult\_nasc\_v} = 0 - feminino
   \item 1 - masculino
@@ -985,7 +981,7 @@ Desde 1980, adicionalmente, foi possível obter a idade do último filho nascido
 
 Os “filhos tidos” são aqueles cuja gestação alcançou pelo menos sete meses. Estes são classificados como “nascidos vivos” (ou “nascidos mortos”) conforme a presença de algum (ou ausência de qualquer) sinal de vida -- como respiração, batimento cardíaco, pulsação do cordão umbilical etc.-- depois de separados do corpo da mãe.
 
-Por fim, vale destacar que, para compatibilizar todos os anos, é necessário restringir a idade nos Censos 1991, 2000 e 2010 para 15 anos ou mais de idade, já que nesses anos, todas as mulheres com 10 anos ou mais foram entrevistadas, o que não ocorreu em 1970 e 1980.
+Por fim, vale destacar que, para compatibilizar todos os anos, é necessário restringir a idade nos Censos 1991, 2000, 2010 e 2022 para 15 anos ou mais de idade, já que nos anos de 1991 a 2010, todas as mulheres com 10 anos ou mais foram entrevistadas, e em 2022, as mulheres de 12 ou mais, o que não ocorreu em 1970 e 1980.
 
 \subsection{Peso da pessoa}\label{sec:d12}
 A variável ‘\vr{peso\_pess}’ registra o peso amostral da pessoa. Esta variável foi apenas renomeada para ter o mesmo nome em todos os censos.
@@ -1030,7 +1026,7 @@ No Censo 2010 (\vr{v0704}) e no Censo 2022 (\vr{M0160}), a categoria 2 (feminino
 \subsection{Idade e faixa etária da pessoa falecida}
 No Censo 2010, os microdados fornecem a idade contínua em anos completos (\vr{v7051}) e, para menores de 1 ano, a idade em meses (\vr{v7052}). No Censo 2022, a divulgação pública disponibiliza a idade agrupada em 17 faixas etárias quinquenais e a categoria ignorada (\vr{M0170}), enquanto a idade contínua (\vr{M0171}) restringe-se ao acesso controlado.
 
-Para assegurar perfeita comparabilidade direta entre os Censos de 2010 e 2022 (inclusive na versão de acesso público), construiu-se a variável categórica padronizada ‘\vr{faixa\_etaria\_falec}’, compatibilizada a partir da idade em anos de 2010 e das faixas de 2022:
+Para assegurar comparabilidade direta entre os Censos de 2010 e 2022 (inclusive na versão de acesso público), construiu-se a variável categórica padronizada ‘\vr{faixa\_etaria\_falec}’, compatibilizada a partir da idade em anos de 2010 e das faixas de 2022:
 \begin{itemize}
   \item 1 -- 0 a 4 anos
   \item 2 -- 5 a 9 anos
@@ -1054,7 +1050,7 @@ Para assegurar perfeita comparabilidade direta entre os Censos de 2010 e 2022 (i
 Além disso, as variáveis contínuas ‘\vr{idade\_anos\_falec}’ (anos) e ‘\vr{idade\_meses\_falec}’ (meses para menores de 1 ano) são disponibilizadas quando presentes nos dados originais.
 
 \subsection{Data do falecimento}
-O período de referência para investigação de mortalidade abrange os meses que antecederam a data de referência de cada censo (aproximadamente os 12 meses anteriores mais os meses do ano corrente da pesquisa):
+O período de referência para investigação de mortalidade abrange os meses que antecederam a data de referência de cada censo (os 12 meses do ano anterior mais os meses anteriores do ano da pesquisa em 2010; em 2022, inclui também os dois anos anteriores, 2019 e 2020):
 \begin{itemize}
   \item ‘\vr{ano\_falec}’: ano calendário de ocorrência do falecimento, padronizado com os códigos 1 (ano anterior: 2009 no Censo 2010 / 2019 no Censo 2022), 2 (2010 no Censo 2010 / 2020 no Censo 2022), 3 (2021 no Censo 2022), 4 (2022 no Censo 2022) e 9 (ignorado).
   \item ‘\vr{mes\_ano\_falec}’: código detalhado de mês e ano do falecimento, disponível no Censo 2010 (\vr{v0703}) e no acesso controlado de 2022 (\vr{M0151}).
@@ -1070,6 +1066,5 @@ Ambos os censos investigam e indicam se determinadas informações foram objeto 
 
 \subsection{Fator de ponderação}
 A variável ‘\vr{peso\_amostral}’ traz o peso calibrado de expansão amostral do domicílio e de seus respectivos eventos de mortalidade (\vr{v0010} em 2010; \vr{M0110} na versão pública de 2022 e \vr{M0111} na versão controlada de 2022).
-
 
 \end{document}
