@@ -2036,6 +2036,10 @@ else if `ano' == 2022 {
 						cap gen str num_fam = F0101
 						replace num_fam = subinstr(num_fam, "F", "", .) if !missing(num_fam)
 						destring num_fam, replace
+						if "`english'" != "" {
+							label variable id_dom "Household control number"
+							label variable num_fam "Family identification number"
+						}
 					}
 					if "`comp'" == "" {
 						cap gen double P0100 = F0100
@@ -2082,7 +2086,7 @@ else if `ano' == 2022 {
 							replace munic = int(munic/10)
 							lab var munic "municipality codes without DV (6 digits)"
 						}
-						compat_censo22pess, `pub22' `con22'
+						compat_censo22pess, `pub22' `con22' `english'
 
 						if "`con22'" != "" {
 							findfile amcs.dta
@@ -2129,7 +2133,7 @@ else if `ano' == 2022 {
 							replace munic = int(munic/10)
 							lab var munic "municipality codes without DV (6 digits)"
 						}
-						compat_censo22dom, `pub22' `con22'
+						compat_censo22dom, `pub22' `con22' `english'
 
 						if "`con22'" != "" {
 							findfile amcs.dta
@@ -2283,6 +2287,7 @@ if "`english'" != "" {
         cap label var D0080 "Municipality code"
         cap label var D0090 "Weighting area"
         cap label var D0100 "Control number"
+        cap label var D0110 "Sampling weight (Public version)"
         cap label var D0111 "Sampling weight (Controlled version)"
         cap label var D0120 "Census sector setting"
         cap label var D0130 "Type of unit visited"
@@ -2591,6 +2596,7 @@ if "`english'" != "" {
         cap label var F0090 "Weighting area"
         cap label var F0100 "Control number"
         cap label var F0101 "Family order number"
+        cap label var F0110 "Sampling weight (Public version)"
         cap label var F0111 "Sampling weight (Controlled version)"
         cap label var F0120 "Census sector setting"
         cap label var F0130 "Type of unit visited"
@@ -3930,7 +3936,7 @@ end
 * CENSO 2022 *
 **************
 program define compat_censo22dom
-syntax, [pub22 con22]
+syntax, [pub22 con22 english]
 
 if ("`pub22'" == "") == ("`con22'" == "") {
 	di as err "Especifique exatamente uma versão dos microdados de 2022: pub22 ou con22"
@@ -4208,10 +4214,48 @@ if "`pub22'" != "" {
 
 capture drop D0030 D0040 D0050 D0060 D0070 D0080 D0090 D0160 D0170 D0171 D0180 D0181 D0240 D0290 D0330 D0340 D0360 D0390 D0400 D0410 MD*
 
+
+* Apply English labels after harmonization, which assigns Portuguese labels.
+if "`english'" != "" {
+	label variable UF "State"
+	label variable id_dom "Household control number"
+	label variable regiao "Geographic region"
+	label variable n_homem_dom "Number of male residents"
+	label variable n_mulher_dom "Number of female residents"
+	label variable n_pes_dom "Total number of residents"
+	label variable sit_setor "Household setting"
+	label variable sit_setor_B "Household setting (aggregated)"
+	label variable sit_setor_C "Household situation (urban/rural)"
+	label variable especie "Type of unit visited"
+	label variable paredes_B "External wall material (harmonized)"
+	label variable tipo_dom "Type of household"
+	label variable tipo_dom_B "Type of household (aggregated)"
+	label variable cond_ocup "Household tenure status (harmonized)"
+	label variable cond_ocup_B "Household tenure status (aggregated)"
+	label variable cond_ocup_C "Household tenure status (detailed)"
+	label variable dom_pago "Owner-occupied dwelling fully paid for"
+	label variable banheiros "Number of bathrooms"
+	label variable sanitario "Access to toilet or sanitation facility"
+	label variable sanitario_ex "Exclusive-use sanitation facility"
+	label variable tipo_esc_san_B "Type of sewage disposal (detailed)"
+	label variable tipo_esc_san "Type of sewage disposal"
+	label variable abast_agua "Water supply"
+	label variable agua_canal "Piped water"
+	label variable dest_lixo_B "Garbage disposal (aggregated)"
+	label variable lavaroupa "Washing machine"
+	label variable tot_comodos "Number of rooms"
+	label variable tot_dorm "Number of bedrooms"
+	label variable renda_dom "Household income"
+	label variable deflator "Income deflator - July 2022 reference"
+	label variable conversor "Currency converter"
+	label variable renda_dom_def "Deflated household income"
+	label variable peso_dom "Sampling weight"
+}
+
 end
  
 program define compat_censo22pess
-syntax, [pub22 con22]
+syntax, [pub22 con22 english]
 
 if ("`pub22'" == "") == ("`con22'" == "") {
 	di as err "Especifique exatamente uma versão dos microdados de 2022: pub22 ou con22"
@@ -5078,6 +5122,99 @@ capture drop P0030 P0040 P0050 P0060 P0070 P0080 P0090 P0120 P0130 P0180 P0220 P
 if "`con22'" != "" drop P0150
 
 order ano UF regiao munic id_dom num_fam ordem
+
+
+* Apply English labels after harmonization, which assigns Portuguese labels.
+if "`english'" != "" {
+	label variable UF "State"
+	label variable id_dom "Household control number"
+	label variable regiao "Geographic region"
+	label variable peso_pess "Sampling weight"
+	label variable num_fam "Family identification number"
+	label variable n_homem_dom "Number of male residents"
+	label variable n_mulher_dom "Number of female residents"
+	label variable n_homem_fam "Number of men in the family"
+	label variable n_mulher_fam "Number of women in the family"
+	label variable n_pes_fam "Number of people in the family"
+	label variable sit_setor_C "Household situation (urban/rural)"
+	label variable ordem "Person sequence number in household"
+	label variable sexo "Sex"
+	label variable cond_dom "Relationship to household head"
+	label variable cond_dom_B "Relationship to household head (aggregated)"
+	label variable idade "Age in completed years"
+	label variable idade_meses "Age in months"
+	label variable idade_presumida "Estimated age"
+	label variable raca "Race or color"
+	label variable racaB "Race or color (Indigenous grouped with Brown)"
+	label variable religiao_A "Religion (harmonized A)"
+	label variable religiao_B "Religion (more aggregated B)"
+	label variable dif_enxergar "Permanent difficulty seeing"
+	label variable dif_ouvir "Permanent difficulty hearing"
+	label variable dif_caminhar "Permanent difficulty walking or climbing steps"
+	label variable def_mental "Mental or intellectual permanent disability"
+	label variable sempre_morou "Always lived in this municipality"
+	label variable nasceu_mun "Born in current municipality"
+	label variable nasceu_UF "Born in current state"
+	label variable nacionalidade "Nationality"
+	label variable ano_fix_res "Year took up residence in Brazil"
+	label variable UF_nascim "State of birth"
+	label variable pais_nascim "Country of birth (1970 codes)"
+	label variable UF_mor_ant "Previous state of residence (if migrated in last 10 years)"
+	label variable mun_mor_ant "Previous municipality of residence (if migrated in last 10 years)"
+	label variable pais_mor_ant "Previous country of residence (if migrated in last 10 years)"
+	label variable anos_mor_mun "Years living in current municipality uninterruptedly"
+	label variable t_mor_mun_70 "Time of residence in current municipality (1970 groups)"
+	label variable t_mor_mun_80 "Time of residence in current municipality (1980 groups)"
+	label variable UF_mor5anos "State of residence 5 years ago"
+	label variable mun_mor5anos "Municipality of residence 5 years ago"
+	label variable pais_mor5anos "Country of residence 5 years ago"
+	label variable alfabetizado "Literate"
+	label variable freq_escola "Attends school (excluding daycare and preschool)"
+	label variable freq_escolaB "Attends school (including preschool, excluding daycare)"
+	label variable curso_frequentou "Highest course previously attended"
+	label variable serie_frequentou "Last grade completed in highest course previously attended"
+	label variable anos_estudo "Years of schooling (IBGE calculation)"
+	label variable anos_estudoC "Groups of years of schooling"
+	label variable mun_escola "Attends school in municipality of residence"
+	label variable cursos_c1 "Higher education course completed (groups)"
+	label variable cursos_c2 "Higher education course completed (CONCLA classification)"
+	label variable curso_concl "Higher education course completed (original course codes)"
+	label variable teve_conjuge "Lives or has lived with a spouse or partner"
+	label variable vive_conjuge "Lives with a spouse or partner"
+	label variable estado_conj_B "Marital status (aggregated)"
+	label variable trab_rem_sem "Had paid work in the reference week"
+	label variable afast_trab_sem "Temporarily away from paid work in the reference week"
+	label variable nao_remun "Unpaid work helping a household member"
+	label variable trab_proprio_cons "Worked in production for own consumption"
+	label variable mais_de_um_trab "Had more than one job in the reference week"
+	label variable ocup2010 "Occupation codes (2010 classification)"
+	label variable ativ2010 "Economic activity codes (2010 classification)"
+	label variable pea "Labor force participation"
+	label variable pos_ocup_sem "Position in occupation in the reference week"
+	label variable previd_B "Contributed to a social security institution"
+	label variable tomou_prov "Took steps to find work"
+	label variable mun_trab "Works in municipality of residence"
+	label variable rend_ocup_prin "Gross income from main job"
+	label variable rend_todos_trab "Income from all jobs"
+	label variable rend_total "Total income from all sources"
+	label variable rend_outras_fontes "Income from other sources"
+	label variable f_nasc_v_hom "Number of male children born alive"
+	label variable f_nasc_v_mul "Number of female children born alive"
+	label variable filhos_nasc_vivos "Total children born alive"
+	label variable f_vivos_hom "Number of living male children"
+	label variable f_vivos_mul "Number of living female children"
+	label variable filhos_vivos "Total living children"
+	label variable idade_ult_nasc_v "Age of last child born alive"
+	label variable deflator "Income deflator - July 2022 reference"
+	label variable conversor "Currency converter"
+	label variable rend_ocup_prin_def "Deflated income from main job"
+	label variable rend_todos_trab_def "Deflated income from all jobs"
+	label variable rend_total_def "Deflated total income"
+	label variable rend_outras_fontes_def "Deflated income from other sources"
+	capture label variable idade_faixa_pub "Age group (public microdata)"
+	capture label variable religiao_cat_pub "Religion or cult category (public microdata)"
+	capture label variable idade_ult_nasc_v_cat_pub "Age group of last child born alive (public microdata)"
+}
 
 end
 
