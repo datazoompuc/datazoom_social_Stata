@@ -332,9 +332,9 @@ Limitações e pontos de atenção
   - [Dicionário Censo
     2010](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/dicionario_2010.xls)
   - [Dicionário Censo 2022 (Acesso
-    Público)](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Dicionario%Microdados%CD2022%-%acesso%Publico.xlsx)
+    Público)](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Dicionario%20Microdados%20CD2022%20-%20acesso%20Publico.xlsx)
   - [Dicionário Censo 2022 (Acesso
-    Controlado)](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Dicionario%Microdados%CD2022%-%acesso%Controlado.xlsx)
+    Controlado)](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Dicionario%20Microdados%20CD2022%20-%20acesso%20Controlado.xlsx)
 
   </details>
 
@@ -345,7 +345,7 @@ Limitações e pontos de atenção
   - [Questionário Censo
     1980](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Questionario%20da%20Amostra_1980.pdf)
   - [Questionário Censo
-    1991](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Question%C3%A1rio%20da%20Amostra_1991.pdf)
+    1991](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Questionario%20da%20Amostra_1991.pdf)
   - [Questionário Censo
     2000](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/pt/Censo/Questionario%20da%20Amostra_2000.pdf)
   - [Questionário Censo
@@ -390,7 +390,7 @@ Limitações e pontos de atenção
   - [1970 Censo’s
     Dictionary](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/en/Censo/dicionario_1970_en.pdf)
   - [1980 Censo’s
-    Dictionary](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/en/Censo/dicionario_1980_en.xlsx)
+    Dictionary](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/en/Censo/dicionario_1980_en.pdf)
   - [1991 Censo’s
     Dictionary](https://raw.githubusercontent.com/datazoompuc/datazoom_social_Stata/main/docs/en/Censo/dicionario_1991_en.pdf)
   - [2000 Censo’s
